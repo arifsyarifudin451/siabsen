@@ -1,0 +1,22 @@
+{
+  "name": "SIABSEN · Absensi Siswa SD Negeri Pondok Kelor",
+  "short_name": "SIABSEN",
+  "description": "Scan QR kartu pelajar, rekap kehadiran, dan laporan WhatsApp orang tua.",
+  "lang": "id",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F3F6FC",
+  "theme_color": "#1E4FD8",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./img/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan Absensi", "url": "./index.html#/scan", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Rekap Laporan", "url": "./index.html#/rekap", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] }
+  ]
+}

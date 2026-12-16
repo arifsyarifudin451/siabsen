@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SIABSEN · SD Negeri Pondok Kelor</title>
+  <meta name="description" content="Sistem Absensi Siswa SD Negeri Pondok Kelor: scan QR kartu pelajar, rekap harian & bulanan, laporan WhatsApp orang tua.">
+  <meta name="theme-color" content="#1E4FD8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SIABSEN">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./img/ikon-192.png">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="preload" href="./fonts/pjs-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/pjs-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="stylesheet" href="./css/style.css?v=1.0.0">
+  <script>try { if (localStorage.getItem('siabsen_tema') === 'gelap') document.documentElement.setAttribute('data-tema', 'gelap'); } catch (e) { }</script>
+</head>
+<body>
+  <div id="muat" aria-hidden="true"></div>
+  <div id="akar"><div class="masuk"><div class="masuk-kartu"><h1>SIABSEN</h1><p class="sub">Memuat aplikasi…</p></div></div></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="area-cetak"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">Aktifkan JavaScript untuk memakai SIABSEN.</p></noscript>
+  <script src="./js/config.js?v=1.0.0"></script>
+  <script defer src="./js/ikon.js?v=1.0.0"></script>
+  <script defer src="./js/inti.js?v=1.0.0"></script>
+  <script defer src="./js/shell.js?v=1.0.0"></script>
+  <script defer src="./js/hal-dashboard.js?v=1.0.0"></script>
+  <script defer src="./js/hal-siswa.js?v=1.0.0"></script>
+  <script defer src="./js/hal-scan.js?v=1.0.0"></script>
+  <script defer src="./js/hal-kartu.js?v=1.0.0"></script>
+  <script defer src="./js/hal-rekap.js?v=1.0.0"></script>
+  <script defer src="./js/hal-admin.js?v=1.0.0"></script>
+</body>
+</html>
