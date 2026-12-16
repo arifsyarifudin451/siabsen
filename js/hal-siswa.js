@@ -1,6 +1,6 @@
 /* hal-siswa.js — Data Siswa (cari, filter, tambah/edit + foto kamera, hapus, impor/ekspor Excel) dan Profil Sekolah */
 'use strict';
-var KOLOM_EXCEL = [['NIS', 'NIS'], ['NISN', 'NISN'], ['NamaLengkap', 'Nama Lengkap'], ['JK', 'JK (L/P)'], ['Kelas', 'Kelas'], ['Alamat', 'Alamat'], ['NamaOrangTua', 'Nama Orang Tua'], ['WA_OrangTua', 'WA Orang Tua']];
+var KOLOM_EXCEL = [['NIS', 'NIS'], ['NISN', 'NISN'], ['NamaLengkap', 'Nama Lengkap'], ['JK', 'JK (L/P)'], ['Kelas', 'Kelas'], ['Alamat', 'Alamat'], ['NamaOrangTua', 'Nama Orang Tua'], ['WA_OrangTua', 'WA Orang Tua'], ['TempatLahir', 'Tempat Lahir'], ['TanggalLahir', 'Tanggal Lahir (YYYY-MM-DD)']];
 
 Router.daftar('siswa', {
   judul: 'Data Siswa', kerangka: 'tabel',
@@ -63,7 +63,7 @@ Router.daftar('siswa', {
       ctx.aksi('ekspor', function () {
         muatSkrip('js/vendor/xlsx.mini.min.js').then(function () {
           var rows = [KOLOM_EXCEL.map(function (k) { return k[1]; }).concat(['Status'])].concat(semua.map(function (s) { return KOLOM_EXCEL.map(function (k) { return s[k[0]] || ''; }).concat([s.StatusAktif]); }));
-          var ws = XLSX.utils.aoa_to_sheet(rows); teksKolom(ws, [0, 1, 7]); ws['!cols'] = [{ wch: 10 }, { wch: 13 }, { wch: 30 }, { wch: 7 }, { wch: 7 }, { wch: 36 }, { wch: 24 }, { wch: 16 }, { wch: 9 }];
+          var ws = XLSX.utils.aoa_to_sheet(rows); teksKolom(ws, [0, 1, 7, 9]); ws['!cols'] = [{ wch: 10 }, { wch: 13 }, { wch: 30 }, { wch: 7 }, { wch: 7 }, { wch: 36 }, { wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 9 }];
           var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Siswa'); XLSX.writeFile(wb, 'data-siswa-' + hariIni() + '.xlsx');
         }, UI.galat);
       });
@@ -78,11 +78,11 @@ function teksKolom(ws, kolom) {
 function unduhFormatExcel() {
   muatSkrip('js/vendor/xlsx.mini.min.js').then(function () {
     var ws = XLSX.utils.aoa_to_sheet([KOLOM_EXCEL.map(function (k) { return k[1]; }),
-      ['2024001', '0148291034', 'Ahmad Fauzan Pratama', 'L', '4A', 'Kp. Pondok Kelor RT 02/03', 'Bapak Fauzi', '081234567890'],
-      ['2024002', '0148291035', 'Aisyah Putri Maharani', 'P', '4A', 'Perum Griya Asri Blok C2', 'Ibu Rahma', '081298765432']]);
-    teksKolom(ws, [0, 1, 7]); ws['!cols'] = [{ wch: 10 }, { wch: 13 }, { wch: 30 }, { wch: 9 }, { wch: 7 }, { wch: 36 }, { wch: 24 }, { wch: 16 }];
+      ['2024001', '0148291034', 'Ahmad Fauzan Pratama', 'L', '4A', 'Kp. Pondok Kelor RT 02/03', 'Bapak Fauzi', '081234567890', 'Tangerang', '2016-05-21'],
+      ['2024002', '0148291035', 'Aisyah Putri Maharani', 'P', '4A', 'Perum Griya Asri Blok C2', 'Ibu Rahma', '081298765432', 'Jakarta', '2016-09-03']]);
+    teksKolom(ws, [0, 1, 7, 9]); ws['!cols'] = [{ wch: 10 }, { wch: 13 }, { wch: 30 }, { wch: 9 }, { wch: 7 }, { wch: 36 }, { wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 24 }];
     var pt = XLSX.utils.aoa_to_sheet([['PETUNJUK PENGISIAN'], ['1. Isi mulai baris ke-2 pada sheet "Siswa". Jangan ubah judul kolom.'], ['2. NISN wajib, hanya angka, dan tidak boleh ganda (dipakai sebagai kode QR kartu).'],
-      ['3. Nama Lengkap dan Kelas wajib diisi. Kelas ditulis tanpa spasi, contoh 4A.'], ['4. JK diisi L atau P.'], ['5. WA Orang Tua boleh 08xxx atau 62xxx; sistem mengubahnya ke format 62xxx.'],
+      ['3. Nama Lengkap dan Kelas wajib diisi. Kelas ditulis tanpa spasi, contoh 4A.'], ['4. JK diisi L atau P.'], ['5. WA Orang Tua boleh 08xxx atau 62xxx; sistem mengubahnya ke format 62xxx.'], ['   Tanggal Lahir ditulis YYYY-MM-DD (2016-05-21) atau DD/MM/YYYY (21/05/2016). Tempat & Tanggal Lahir boleh dikosongkan.'],
       ['6. Bila NISN sudah ada di aplikasi, data siswa tersebut DIPERBARUI (tidak ditambah ganda).'], ['7. Hapus dua baris contoh sebelum mengimpor.']]);
     pt['!cols'] = [{ wch: 90 }];
     var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Siswa'); XLSX.utils.book_append_sheet(wb, pt, 'Petunjuk');
@@ -92,7 +92,8 @@ function unduhFormatExcel() {
 function petaKolomExcel(head) {
   var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
   var alias = { NIS: ['nis', 'noinduk'], NISN: ['nisn'], NamaLengkap: ['namalengkap', 'nama', 'namasiswa'], JK: ['jklp', 'jk', 'lp', 'jeniskelamin'], Kelas: ['kelas', 'rombel'], Alamat: ['alamat'],
-    NamaOrangTua: ['namaorangtua', 'namawali', 'wali', 'orangtua'], WA_OrangTua: ['waorangtua', 'nowa', 'wa', 'nohp', 'hp', 'nomorwa', 'whatsapp'] };
+    NamaOrangTua: ['namaorangtua', 'namawali', 'wali', 'orangtua'], WA_OrangTua: ['waorangtua', 'nowa', 'wa', 'nohp', 'hp', 'nomorwa', 'whatsapp'],
+    TempatLahir: ['tempatlahir', 'tmplahir', 'tempat'], TanggalLahir: ['tanggallahiryyyymmdd', 'tanggallahir', 'tgllahir', 'tanggal'] };
   var p = {}, h = head.map(norm);
   Object.keys(alias).forEach(function (k) { for (var i = 0; i < alias[k].length; i++) { var j = h.indexOf(alias[k][i]); if (j > -1) { p[k] = j; break; } } });
   return p;
@@ -112,8 +113,8 @@ function imporExcel() {
       var rd = new FileReader();
       rd.onload = function () {
         try {
-          var wb = XLSX.read(new Uint8Array(rd.result), { type: 'array', raw: false }), sh = wb.Sheets[wb.SheetNames.indexOf('Siswa') > -1 ? 'Siswa' : wb.SheetNames[0]];
-          var aoa = XLSX.utils.sheet_to_json(sh, { header: 1, raw: false, defval: '' }), peta = petaKolomExcel(aoa[0] || []);
+          var wb = XLSX.read(new Uint8Array(rd.result), { type: 'array', raw: false, cellDates: true }), sh = wb.Sheets[wb.SheetNames.indexOf('Siswa') > -1 ? 'Siswa' : wb.SheetNames[0]];
+          var aoa = XLSX.utils.sheet_to_json(sh, { header: 1, raw: false, defval: '', dateNF: 'yyyy-mm-dd' }), peta = petaKolomExcel(aoa[0] || []);
           if (peta.NISN === undefined || peta.NamaLengkap === undefined) throw new Error('Kolom NISN dan Nama Lengkap tidak ditemukan. Gunakan Format Excel dari aplikasi.');
           rows = aoa.slice(1).map(function (r, i) { var o = { _baris: i + 2 }; Object.keys(peta).forEach(function (k) { o[k] = String(r[peta[k]] || '').trim(); }); return o; })
             .filter(function (o) { return o.NISN || o.NamaLengkap; });
@@ -158,6 +159,8 @@ function formSiswa(s, kelas) {
     '<div class="fld" style="grid-column:1/-1"><label>Nama Lengkap *</label><input name="NamaLengkap" value="' + esc(s.NamaLengkap) + '" required></div>' +
     '<div class="fld"><label>Jenis Kelamin</label><select name="JK"><option value="L"' + (s.JK === 'L' ? ' selected' : '') + '>Laki-laki (L)</option><option value="P"' + (s.JK === 'P' ? ' selected' : '') + '>Perempuan (P)</option></select></div>' +
     '<div class="fld"><label>Kelas *</label><input name="Kelas" value="' + esc(s.Kelas) + '" list="dlKelas" placeholder="4A" required><datalist id="dlKelas">' + kelas.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</datalist></div>' +
+    '<div class="fld"><label>Tempat Lahir</label><input name="TempatLahir" value="' + esc(s.TempatLahir) + '" placeholder="Tangerang"></div>' +
+    '<div class="fld"><label>Tanggal Lahir</label><input type="date" name="TanggalLahir" value="' + esc(s.TanggalLahir) + '" min="1990-01-01" max="' + hariIni() + '"></div>' +
     '<div class="fld" style="grid-column:1/-1"><label>Alamat</label><textarea name="Alamat" rows="2">' + esc(s.Alamat) + '</textarea></div>' +
     '<div class="fld"><label>Nama Orang Tua / Wali</label><input name="NamaOrangTua" value="' + esc(s.NamaOrangTua) + '"></div>' +
     '<div class="fld"><label>No. WA Orang Tua</label><div class="inp-pre"><span>+62</span><input name="WA_OrangTua" value="' + esc(String(s.WA_OrangTua || '').replace(/^62/, '')) + '" inputmode="tel" placeholder="812-3456-7890"></div></div>' +

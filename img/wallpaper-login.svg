@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <!-- Wallpaper SIABSEN: pagi di sekolah dasar (ilustrasi flat, dibuat untuk SIABSEN) -->
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FB2FF"/><stop offset=".55" stop-color="#C9DEFF"/><stop offset="1" stop-color="#EAF2FF"/>
+    </linearGradient>
+    <radialGradient id="matahari" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6C9"/><stop offset=".55" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bukit1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DC3F5"/><stop offset="1" stop-color="#B9D4F7"/></linearGradient>
+    <linearGradient id="bukit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC59A"/><stop offset="1" stop-color="#63B585"/></linearGradient>
+    <linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB37E"/><stop offset="1" stop-color="#3F9965"/></linearGradient>
+    <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF2F8"/></linearGradient>
+    <linearGradient id="atap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9473B"/><stop offset="1" stop-color="#B83229"/></linearGradient>
+    <linearGradient id="jalan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC3"/><stop offset="1" stop-color="#D8C6A2"/></linearGradient>
+    <g id="awan"><ellipse cx="0" cy="0" rx="70" ry="34"/><ellipse cx="60" cy="-18" rx="62" ry="44"/><ellipse cx="128" cy="4" rx="66" ry="32"/><rect x="-40" y="0" width="210" height="34" rx="17"/></g>
+    <g id="pohon"><rect x="-9" y="-10" width="18" height="90" rx="6" fill="#8A5A3B"/><circle cx="0" cy="-60" r="62" fill="#3E9B62"/><circle cx="-42" cy="-26" r="44" fill="#4BAA6E"/><circle cx="44" cy="-30" r="46" fill="#36905A"/><circle cx="6" cy="-104" r="40" fill="#53B477"/></g>
+    <g id="jendela"><rect x="0" y="0" width="62" height="74" rx="6" fill="#9CC8F2"/><rect x="0" y="0" width="62" height="74" rx="6" fill="none" stroke="#3B6FB6" stroke-width="5"/><line x1="31" y1="0" x2="31" y2="74" stroke="#3B6FB6" stroke-width="4"/><line x1="0" y1="37" x2="62" y2="37" stroke="#3B6FB6" stroke-width="4"/><path d="M8 8 L24 8 L8 26 Z" fill="#FFFFFF" opacity=".55"/></g>
+    <g id="anak"><circle cx="0" cy="-58" r="13" fill="#6B4A36"/><path d="M-14 -44 h28 l6 34 h-40 z" fill="#FFFFFF"/><path d="M-16 -12 h32 l4 22 h-40 z" fill="#C0392B"/><rect x="-11" y="10" width="7" height="22" rx="3" fill="#6B4A36"/><rect x="4" y="10" width="7" height="22" rx="3" fill="#6B4A36"/><rect x="-26" y="-40" width="14" height="24" rx="5" fill="#1E4FD8"/></g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#langit)"/>
+  <circle cx="1530" cy="210" r="210" fill="url(#matahari)"/>
+  <circle cx="1530" cy="210" r="78" fill="#FFE98F"/>
+  <g fill="#FFFFFF" opacity=".92">
+    <use href="#awan" x="230" y="170"/><use href="#awan" x="760" y="110" transform="scale(1)"/><use href="#awan" x="1180" y="300"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".6"><use href="#awan" x="1700" y="420"/><use href="#awan" x="40" y="380"/></g>
+  <!-- burung -->
+  <g fill="none" stroke="#3B5A8A" stroke-width="4" stroke-linecap="round" opacity=".55">
+    <path d="M610 250 q14 -14 28 0 q14 -14 28 0"/><path d="M680 285 q10 -10 20 0 q10 -10 20 0"/><path d="M1060 200 q12 -12 24 0 q12 -12 24 0"/>
+  </g>
+  <!-- bukit -->
+  <path d="M0 640 C 260 520 520 560 760 600 C 1000 640 1220 520 1480 540 C 1700 556 1840 600 1920 620 V1080 H0 Z" fill="url(#bukit1)"/>
+  <path d="M0 720 C 300 640 560 690 880 700 C 1180 710 1420 640 1920 690 V1080 H0 Z" fill="url(#bukit2)"/>
+  <rect y="760" width="1920" height="320" fill="url(#rumput)"/>
+  <!-- pohon belakang -->
+  <use href="#pohon" x="300" y="740" transform="translate(0,0)"/>
+  <use href="#pohon" x="1640" y="745"/>
+  <g transform="translate(150 790) scale(.8)"><use href="#pohon"/></g>
+  <g transform="translate(1800 790) scale(.85)"><use href="#pohon"/></g>
+
+  <!-- gedung sekolah -->
+  <g transform="translate(560 470)">
+    <rect x="-20" y="320" width="840" height="24" rx="6" fill="#C9D3E3"/>
+    <rect x="0" y="120" width="800" height="210" fill="url(#dinding)"/>
+    <path d="M-40 130 L80 40 H720 L840 130 Z" fill="url(#atap)"/>
+    <rect x="-40" y="124" width="880" height="14" rx="4" fill="#9E2A22"/>
+    <!-- bagian tengah lebih tinggi -->
+    <rect x="300" y="60" width="200" height="270" fill="#FFFFFF"/>
+    <path d="M270 74 L400 -10 L530 74 Z" fill="url(#atap)"/>
+    <rect x="270" y="68" width="260" height="12" rx="4" fill="#9E2A22"/>
+    <rect x="318" y="96" width="164" height="40" rx="8" fill="#1E4FD8"/>
+    <text x="400" y="123" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="1">SD NEGERI</text>
+    <rect x="352" y="200" width="96" height="130" rx="8" fill="#3B6FB6"/>
+    <rect x="352" y="200" width="47" height="130" rx="6" fill="#4A80C8"/>
+    <circle cx="390" cy="268" r="5" fill="#FFE27A"/><circle cx="410" cy="268" r="5" fill="#FFE27A"/>
+    <rect x="318" y="150" width="164" height="34" rx="6" fill="#EEF3FF" stroke="#C9D7F2" stroke-width="3"/>
+    <text x="400" y="173" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" font-weight="800" fill="#1E4FD8">PONDOK KELOR</text>
+    <!-- jendela -->
+    <use href="#jendela" x="40" y="180"/><use href="#jendela" x="130" y="180"/><use href="#jendela" x="220" y="180"/>
+    <use href="#jendela" x="518" y="180"/><use href="#jendela" x="608" y="180"/><use href="#jendela" x="698" y="180"/>
+    <!-- pagar tiang -->
+    <g fill="#E5EAF3"><rect x="0" y="300" width="300" height="10"/><rect x="500" y="300" width="300" height="10"/></g>
+  </g>
+
+  <!-- tiang bendera merah putih -->
+  <g transform="translate(470 470)">
+    <rect x="-4" y="0" width="8" height="350" rx="3" fill="#8A97B3"/>
+    <circle cx="0" cy="-4" r="8" fill="#FFD35C"/>
+    <path d="M4 10 C 50 0 90 20 136 8 V46 C 90 58 50 38 4 48 Z" fill="#E53935"/>
+    <path d="M4 48 C 50 38 90 58 136 46 V84 C 90 96 50 76 4 86 Z" fill="#FFFFFF"/>
+    <rect x="-22" y="344" width="44" height="14" rx="4" fill="#C9D3E3"/>
+  </g>
+
+  <!-- jalan setapak -->
+  <path d="M900 814 C 880 900 760 980 640 1080 H1300 C 1160 980 1020 900 1000 814 Z" fill="url(#jalan)"/>
+  <g stroke="#CDB991" stroke-width="5" stroke-linecap="round" opacity=".7"><line x1="950" y1="860" x2="950" y2="890"/><line x1="950" y1="930" x2="950" y2="970"/><line x1="950" y1="1010" x2="950" y2="1060"/></g>
+
+  <!-- anak-anak berangkat sekolah -->
+  <g transform="translate(870 990) scale(1.25)"><use href="#anak"/></g>
+  <g transform="translate(1040 1000) scale(1.3)"><use href="#anak"/><path d="M-11 -66 q11 -12 22 0" fill="#6B4A36"/></g>
+  <g transform="translate(1180 930) scale(.95)"><use href="#anak"/></g>
+
+  <!-- semak & bunga depan -->
+  <g fill="#2F8A55"><ellipse cx="120" cy="1040" rx="170" ry="70"/><ellipse cx="1820" cy="1050" rx="190" ry="80"/><ellipse cx="420" cy="1070" rx="150" ry="55"/><ellipse cx="1520" cy="1075" rx="140" ry="55"/></g>
+  <g><circle cx="90" cy="1010" r="9" fill="#FFD35C"/><circle cx="160" cy="1030" r="8" fill="#FF8FA3"/><circle cx="1790" cy="1015" r="9" fill="#FFD35C"/><circle cx="1860" cy="1040" r="8" fill="#FF8FA3"/><circle cx="430" cy="1045" r="7" fill="#FFFFFF"/><circle cx="1500" cy="1050" r="7" fill="#FFFFFF"/></g>
+</svg>

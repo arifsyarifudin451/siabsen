@@ -37,6 +37,9 @@ function setUmum(d) {
     '<div class="fld"><label>Jeda Kirim Semua WA (detik)</label><input type="number" min="3" max="60" name="JedaKirimWA" value="' + esc(nilaiSet(d, 'JedaKirimWA')) + '"></div>' +
     '<div class="fld"><label>Warna kop kartu</label><input type="color" name="WarnaKop" value="' + esc(nilaiSet(d, 'WarnaKop')) + '" style="height:40px;padding:2px"></div>' +
     '<div class="fld"><label>Judul kartu</label><input name="JudulKartu" value="' + esc(nilaiSet(d, 'JudulKartu')) + '"></div>' +
+    '<div class="fld" style="grid-column:1/-1"><label>Wallpaper halaman masuk · opacity <b id="wpNilai">' + esc(nilaiSet(d, 'WallpaperOpacity') || '35') + '%</b></label><div class="baris" style="align-items:center;gap:16px">' +
+    '<input type="range" name="WallpaperOpacity" min="0" max="100" step="5" value="' + esc(nilaiSet(d, 'WallpaperOpacity') || '35') + '" style="flex:1;min-width:200px;accent-color:var(--primary)">' +
+    '<div class="wp-pratinjau"><img id="wpPrev" src="./img/wallpaper-login.svg?v=1.1.0" alt="Pratinjau wallpaper" style="opacity:' + ((+nilaiSet(d, 'WallpaperOpacity') || 0) / 100) + '"><span></span></div></div><span class="bantu">Hanya tampil di halaman masuk. 0 = tanpa wallpaper.</span></div>' +
     '<div class="fld"><label>Alamat di kartu</label><select name="TampilAlamatKartu"><option' + (nilaiSet(d, 'TampilAlamatKartu') === 'YA' ? ' selected' : '') + '>YA</option><option' + (nilaiSet(d, 'TampilAlamatKartu') === 'TIDAK' ? ' selected' : '') + '>TIDAK</option></select></div>' +
     '</form><div class="baris" style="margin-top:16px"><button class="btn utama" data-aksi="simpanSet">' + ikon('save') + ' Simpan Pengaturan</button></div></section>' +
     '<section class="kartu"><div class="kartu-h"><h3>' + ikon('database') + ' Sistem</h3></div><div class="info-sek"><div><span>Versi aplikasi</span><b>' + esc(d.sistem.versi) + '</b></div>' +
@@ -62,11 +65,14 @@ function pasangSimpanSetelan(ctx, d) {
     $('#tPrev2', ctx.el).textContent = isiTemplate($('[name=TemplatePesanBulanan]', f).value, { wali: 'Bapak Fauzi', nama: 'Ahmad Fauzan', kelas: '4A', bulan: namaBulan(bulanIni()), hadir: 18, terlambat: 2, sakit: 1, izin: 0, tugas: 1, alpa: 0, persen: 95.5, sekolah: pr.NamaSekolah });
   };
   prev(); f.addEventListener('input', debounce(prev, 150));
+  var wpIn = $('[name=WallpaperOpacity]', f);
+  if (wpIn) wpIn.addEventListener('input', function () { $('#wpNilai', ctx.el).textContent = this.value + '%'; $('#wpPrev', ctx.el).style.opacity = this.value / 100; });
   ctx.aksi('simpanSet', function (b) {
     var data = UI.dataForm(f);
     var hari = $$('[data-hari]', f); if (hari.length) data.HariSekolah = hari.filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-hari'); }).join(',');
     UI.tombolMuat(b, T('pengaturan.simpan', { data: data }, { sesudah: [['auth.boot', {}], ['pengaturan.ambil', {}]], lengkap: true })).then(function (res) {
       var boot = res.sesudah && res.sesudah[0]; if (boot && boot.ok) Sesi.terapkanBoot(boot.data);
+      if (data.WallpaperOpacity !== undefined) Shell.terapkanWp(data.WallpaperOpacity);
       UI.toast('Pengaturan tersimpan', 'ok'); Router.tampilkan({ diam: true });
     }, function (er) { UI.galat(er, f); });
   });

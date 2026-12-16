@@ -5,7 +5,7 @@
  * ===================================================================== */
 'use strict';
 var CFG = window.CONFIG || {};
-var VERSI_APP = '1.0.0';
+var VERSI_APP = '1.1.0';
 
 /* ---------- utilitas ---------- */
 function $(s, r) { return (r || document).querySelector(s); }
@@ -461,7 +461,7 @@ var Router = {
     return '<div class="grid g4">' + [1, 2, 3, 4].map(function () { return '<div class="kartu">' + UI.sk(14, '60%') + '<div style="height:12px"></div>' + UI.sk(32, '40%') + '</div>'; }).join('') + '</div><div class="grid g2"><div class="kartu">' + UI.sk(220) + '</div><div class="kartu">' + UI.sk(220) + '</div></div>';
   }
 };
-window.addEventListener('hashchange', function () { Shell.tutupLaci(); Router.tampilkan(); });
+window.addEventListener('hashchange', function () { Shell.tutupLaci(); if (Shell.tutupDropdown) Shell.tutupDropdown(); Router.tampilkan(); });
 
 /* niat: kursor mendekat / jari menyentuh tautan menu → ambil data lebih dulu */
 (function () {

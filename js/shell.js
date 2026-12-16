@@ -38,18 +38,24 @@ var Shell = {
     }
     Shell.layarMasuk();
   },
+  /* wallpaper halaman masuk: opacity diatur Admin (Pengaturan → Umum), disimpan juga di perangkat agar tampil seketika */
+  opacityWp: function () { try { var v = localStorage.getItem('siabsen_wp'); return v === null ? 35 : Math.max(0, Math.min(100, +v)); } catch (e) { return 35; } },
+  terapkanWp: function (v) {
+    v = Math.max(0, Math.min(100, Number(v) || 0)); try { localStorage.setItem('siabsen_wp', v); } catch (e) { }
+    var img = $('#wpMasuk'); if (img) { img.style.opacity = v / 100; img.parentNode.classList.toggle('ada-wp', v > 0); }
+  },
   layarMemuat: function () { document.getElementById('akar').innerHTML = '<div class="masuk"><div class="masuk-kartu"><div class="sk" style="height:56px;width:56px;margin:auto;border-radius:14px"></div><div class="sk" style="height:24px"></div><div class="sk" style="height:42px"></div></div></div>'; },
 
   /* ---------- layar masuk ---------- */
   layarMasuk: function (pesanGalat) {
     var pr = {}; try { pr = JSON.parse(localStorage.getItem('siabsen_profil') || '{}'); } catch (e) { }
     var darurat = /darurat/.test(location.hash);
-    var akar = document.getElementById('akar');
-    akar.innerHTML = '<div class="masuk">' +
+    var akar = document.getElementById('akar'), wp = Shell.opacityWp();
+    akar.innerHTML = '<div class="masuk' + (wp > 0 ? ' ada-wp' : '') + '"><img class="wallpaper" id="wpMasuk" src="./img/wallpaper-login.svg?v=1.1.0" alt="" aria-hidden="true" style="opacity:' + (wp / 100) + '">' +
       '<svg class="deko" style="left:4%;top:6%"><use href="#i-school"/></svg><svg class="deko" style="right:6%;top:8%"><use href="#i-qr_code_scanner"/></svg>' +
       '<svg class="deko" style="left:6%;bottom:10%"><use href="#i-menu_book"/></svg><svg class="deko" style="right:8%;bottom:8%"><use href="#i-badge"/></svg>' +
       '<div class="masuk-kartu" id="kartuMasuk">' +
-      '<div class="masuk-logo"><span class="lg" id="lgDinas">' + (pr.IDLogoDinas ? imgDrive(pr.IDLogoDinas, 120, 'Logo dinas') : ikon('account_balance', 'l')) + '</span><span class="sep"></span><span class="lg" id="lgSek">' + (pr.IDLogoSekolah ? imgDrive(pr.IDLogoSekolah, 120, 'Logo sekolah') : ikon('qr_code_scanner', 'l')) + '</span></div>' +
+      '<div class="masuk-logo"><span class="lg tunggal" id="lgSek">' + (pr.IDLogoSekolah ? imgDrive(pr.IDLogoSekolah, 160, 'Logo sekolah') : ikon('school', 'xl')) + '</span></div>' +
       '<div><h1>SIABSEN</h1></div><p class="sub" id="namaSek">Sistem Absensi Siswa ' + esc(pr.NamaSekolah || 'SD Negeri Pondok Kelor') + '</p>' +
       '<div id="wadahMasuk"></div>' +
       '<div class="kaki">' + ikon('verified', 's') + ' Khusus Guru, Wali Kelas &amp; Operator Sekolah</div>' +
@@ -60,8 +66,8 @@ var Shell = {
     API.panggil('auth.config', {}, { diam: true }).then(function (c) {
       Shell.config = c;
       $('#namaSek') && ($('#namaSek').textContent = 'Sistem Absensi Siswa ' + c.sekolah);
-      if (c.idLogo && $('#lgSek')) $('#lgSek').innerHTML = imgDrive(c.idLogo, 120, 'Logo sekolah');
-      if (c.idLogoDinas && $('#lgDinas')) $('#lgDinas').innerHTML = imgDrive(c.idLogoDinas, 120, 'Logo dinas');
+      if (c.idLogo && $('#lgSek')) $('#lgSek').innerHTML = imgDrive(c.idLogo, 160, 'Logo sekolah');
+      if (c.wallpaperOpacity != null) Shell.terapkanWp(c.wallpaperOpacity);
       try { localStorage.setItem('siabsen_profil', JSON.stringify({ NamaSekolah: c.sekolah, IDLogoSekolah: c.idLogo, IDLogoDinas: c.idLogoDinas })); } catch (e) { }
       if (c.googleClientId && !darurat) Shell.tombolGoogle(c.googleClientId);
     }).catch(function (er) { if (er.code === 'KONFIG') UI.toast(er.message, 'err', 8000); });
@@ -137,7 +143,7 @@ var Shell = {
       '<form class="cari-g" id="cariG" role="search"><svg class="ik s"><use href="#i-search"/></svg><input placeholder="Cari siswa atau NISN…" aria-label="Cari siswa" id="cariGInp"></form>' +
       '<span class="pil-online" id="pilOnline"><span class="tx">Online</span></span>' +
       '<button class="ibtn" id="btnNotif" aria-label="Pemberitahuan" onclick="Shell.panelNotif()">' + ikon('notifications') + '<span class="titik" id="titikNotif" hidden></span></button>' +
-      '<button class="profil-btn" onclick="Shell.menuProfil()"><span class="avatar">' + esc(inisial(me.nama)) + '</span><span class="tx"><b>Halo, ' + esc(me.nama.split(' ').slice(0, 2).join(' ')) + '</b><small>' + esc(me.peran + (me.kelas ? ' ' + me.kelas : '')) + '</small></span></button></header>' +
+      '<div class="profil-wadah"><button class="profil-btn" id="btnProfil" aria-haspopup="menu" aria-expanded="false" onclick="Shell.menuProfil(event)"><span class="avatar">' + esc(inisial(me.nama)) + '</span><span class="tx"><b>Halo, ' + esc(me.nama.split(' ').slice(0, 2).join(' ')) + '</b><small>' + esc(me.peran + (me.kelas ? ' ' + me.kelas : '')) + '</small></span>' + ikon('expand_more', 's') + '</button></div></header>' +
       '<main id="isi" tabindex="-1"></main>' +
       '<footer class="kaki-app"><b>© ' + new Date().getFullYear() + ' ' + esc(pr.NamaSekolah) + '. Hak Cipta Dilindungi.</b><span>' + esc([pr.Website, pr.Telepon, pr.Alamat].filter(Boolean).join(' • ')) + '</span></footer></div>' +
       '<nav class="bnav" id="bnav" aria-label="Navigasi bawah"></nav></div>';
@@ -173,16 +179,35 @@ var Shell = {
     if (Router.aktif) Router.tampilkan({ diam: true });
   },
   keluar: function () { UI.konfirmasi('Keluar dari SIABSEN?', 'Anda perlu masuk kembali untuk memakai aplikasi.', { ya: 'Keluar' }).then(function (ya) { if (ya) Sesi.keluar(); }); },
-  menuProfil: function () {
-    var me = Sesi.me;
-    var m = UI.modal({ judul: 'Akun Saya', isi: '<div class="baris"><span class="avatar l">' + esc(inisial(me.nama)) + '</span><div><b style="font-size:16px">' + esc(me.nama) + '</b><div class="muted">' + esc(me.email) + '</div><span class="badge polos tint-biru">' + esc(me.peran + (me.kelas ? ' · Kelas ' + me.kelas : '')) + '</span></div></div>' +
-      '<div class="grid" style="gap:8px">' + (me.darurat ? '' : '<button class="btn" data-g="pin">' + ikon('key') + ' Ganti PIN</button>') +
-      '<button class="btn" data-g="tema">' + ikon('dark_mode') + ' Mode Gelap / Terang</button><button class="btn" data-g="pasang">' + ikon('install_mobile') + ' Pasang di HP</button>' +
-      '<button class="btn merah" data-g="keluar">' + ikon('logout') + ' Keluar</button></div><p class="kecil muted" style="margin:0">SIABSEN v' + VERSI_APP + (API.versiServer ? ' · server v' + API.versiServer : '') + (API.lastMs ? ' · respons terakhir ' + API.lastMs + ' ms' : '') + '</p>', kaki: false });
-    m.el.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-g]'); if (!b) return; var g = b.getAttribute('data-g'); m.tutup();
-      if (g === 'pin') Shell.gantiPin(); else if (g === 'tema') Shell.tema(); else if (g === 'pasang') Pwa.pasang(); else if (g === 'keluar') Sesi.keluar();
+  /* dropdown akun di kanan atas */
+  menuProfil: function (e) {
+    if (e) e.stopPropagation();
+    var ada = $('#ddProfil'); if (ada) return Shell.tutupDropdown();
+    var me = Sesi.me, btn = $('#btnProfil'), dd = document.createElement('div');
+    dd.id = 'ddProfil'; dd.className = 'dropdown'; dd.setAttribute('role', 'menu');
+    dd.innerHTML = '<div class="dd-kepala"><span class="avatar">' + esc(inisial(me.nama)) + '</span><div><b>' + esc(me.nama) + '</b><small>' + esc(me.email) + '</small><span class="badge polos tint-biru">' + esc(me.peran + (me.kelas ? ' · Kelas ' + me.kelas : '')) + '</span></div></div>' +
+      (me.darurat ? '' : '<button role="menuitem" data-g="pin">' + ikon('key') + ' Ganti PIN</button>') +
+      '<button role="menuitem" data-g="tema">' + ikon('dark_mode') + ' Mode Gelap / Terang</button><button role="menuitem" data-g="pasang">' + ikon('install_mobile') + ' Pasang di HP</button>' +
+      '<div class="dd-garis"></div><button role="menuitem" data-g="keluar" class="dd-bahaya">' + ikon('logout') + ' Keluar</button>' +
+      '<div class="dd-kaki">SIABSEN v' + VERSI_APP + (API.versiServer ? ' · server v' + esc(API.versiServer) : '') + (API.lastMs ? ' · ' + API.lastMs + ' ms' : '') + '</div>';
+    btn.parentNode.appendChild(dd); btn.setAttribute('aria-expanded', 'true');
+    var f = $('button', dd); if (f) f.focus({ preventScroll: true });
+    dd.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-g]'); if (!b) return; var g = b.getAttribute('data-g'); Shell.tutupDropdown();
+      if (g === 'pin') Shell.gantiPin(); else if (g === 'tema') Shell.tema(); else if (g === 'pasang') Pwa.pasang(); else if (g === 'keluar') Shell.keluar();
     });
+    dd.addEventListener('keydown', function (ev) {
+      var l = $$('button', dd), i = l.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); l[(i + (ev.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); }
+    });
+    setTimeout(function () { document.addEventListener('click', Shell._luar); document.addEventListener('keydown', Shell._esc); }, 0);
+  },
+  _luar: function (e) { var dd = $('#ddProfil'); if (dd && !dd.contains(e.target)) Shell.tutupDropdown(); },
+  _esc: function (e) { if (e.key === 'Escape') { Shell.tutupDropdown(); var b = $('#btnProfil'); if (b) b.focus(); } },
+  tutupDropdown: function () {
+    var dd = $('#ddProfil'); if (dd) dd.remove();
+    var b = $('#btnProfil'); if (b) b.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', Shell._luar); document.removeEventListener('keydown', Shell._esc);
   },
   gantiPin: function (wajib) {
     var punya = Sesi.boot && Sesi.boot.adaPin;
